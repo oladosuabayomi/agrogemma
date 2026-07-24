@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  --font-sora: 'Avenir Next', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-inter: 'Segoe UI', ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --font-jetbrains: ui-monospace, 'SFMono-Regular', 'Roboto Mono', Menlo, Consolas, monospace;
+}
+
+body {
+  @apply bg-mint-50 text-ink-900 font-body antialiased;
+}
+
+::selection {
+  @apply bg-leaf-300/60 text-forest-900;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid theme('colors.forest.500');
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.grain-overlay {
+  @apply pointer-events-none absolute inset-0 bg-grain;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Phone-frame shell used inside the app shots on desktop widths */
+.device-frame {
+  box-shadow:
+    0 0 0 10px #0d2318,
+    0 0 0 12px rgba(95, 184, 107, 0.25),
+    0 30px 60px -20px rgba(13, 35, 24, 0.45);
+}
